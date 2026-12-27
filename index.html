@@ -32,8 +32,9 @@
       <header class="topbar">
         <div class="topbar-in">
           <div class="brand" id="topTitle"><span>RootsetPol<span style="color:#7547b6;">.</span></span></div>
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div style="font-size:13px;color:#60576a;font-weight:500;" id="todayLabel"></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="font-size:13px;color:var(--muted);font-weight:500;" id="todayLabel"></div>
+            <button type="button" class="btn-subtle" id="themeBtn" title="Przełącz motyw">🌙</button>
             <button type="button" class="btn-subtle" id="settingsBtn" title="Ustawienia API">⚙</button>
           </div>
         </div>
@@ -251,7 +252,7 @@
       <label class="flbl">Rozliczenie<select class="inp" name="billingType"><option value="Faktura">Faktura</option><option value="Bez faktury">Bez faktury</option></select></label>
     </div>
 
-    <div style="border:1px solid #ebe4f4;background:#faf7fd;border-radius:12px;padding:12px;display:grid;gap:8px;">
+    <div style="border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:12px;display:grid;gap:8px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <strong style="font-size:13px;">Powiązane faktury</strong>
         <span id="orderAutoStatus"></span>

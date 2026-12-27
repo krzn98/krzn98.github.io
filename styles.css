@@ -121,3 +121,79 @@
     grid-row: 1 / 2;
     align-self: start;
   }
+
+/* === TRYB CIEMNY (RootsetPol) === */
+:root {
+  --surface-2: #faf9fc;
+  --surface-hover: #faf7fe;
+  --hero-bg: linear-gradient(105deg, #f2eafb 0%, #eee3fa 63%, #e9dbf8 100%);
+  --hero-border: #e7d8f4;
+  --hero-text: #594a68;
+  --hero-tag-bg: #f8f0ff;
+  --hero-tag-border: #dfccef;
+  --hero-tag-fg: #60369c;
+  --inp-border: #dcd5e6;
+  --bar-track: #f0ebf4;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0e13;
+  --surface: #181620;
+  --surface-2: #201d2b;
+  --surface-hover: #242130;
+  --border: #2c2839;
+  --border-soft: #252232;
+  --text: #f1eef6;
+  --muted: #a19ab0;
+  --primary: #8c62d4;
+  --primary-hover: #7a4ec6;
+  --primary-soft: rgba(140, 98, 212, 0.2);
+  --danger: #f06e7e;
+  --danger-bg: rgba(240, 110, 126, 0.16);
+  --todo-bg: rgba(183, 71, 65, 0.2);
+  --todo-fg: #f49b96;
+  --wait-bg: rgba(167, 104, 32, 0.22);
+  --wait-fg: #f2c482;
+  --paid-bg: rgba(52, 129, 90, 0.22);
+  --paid-fg: #82d1a8;
+  --hero-bg: linear-gradient(105deg, #211a30 0%, #1b1528 63%, #171224 100%);
+  --hero-border: #33294a;
+  --hero-text: #bfb6cf;
+  --hero-tag-bg: #2a213d;
+  --hero-tag-border: #40325e;
+  --hero-tag-fg: #cbb6f0;
+  --inp-border: #353045;
+  --bar-track: #262235;
+}
+
+/* Podmiana sztywnych #fff / #faf9fc na zmienne */
+.topbar { border-bottom-color: var(--border); }
+.sidebar { background: var(--surface); border-right-color: var(--border); }
+.mob-nav { background: var(--surface); border-top-color: var(--border); }
+.hero { border-color: var(--hero-border); background: var(--hero-bg); }
+.hero-tag { border-color: var(--hero-tag-border); background: var(--hero-tag-bg); color: var(--hero-tag-fg); }
+.hero p { color: var(--hero-text); }
+.kpi-lbl { color: var(--muted); }
+.row-head { background: var(--surface-2); color: var(--muted); }
+.row-btn { background: var(--surface); }
+.row-btn:hover { background: var(--surface-hover); }
+.inp { border-color: var(--inp-border); background: var(--surface); color: var(--text); }
+.btn-subtle:hover { background: var(--primary-soft); }
+.nav-btn { color: var(--muted); }
+.nav-btn.active { color: var(--hero-tag-fg); }
+.cal-dow { background: var(--surface-2); }
+.cal-day { background: var(--surface); color: var(--text); }
+.cal-day.other { background: var(--surface-2); color: var(--muted); opacity: 0.65; }
+.cal-day.sel { background: var(--primary-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--primary); }
+dialog { background: var(--surface); color: var(--text); border-color: var(--border); }
+.toast { background: var(--surface); border-color: var(--border); color: var(--text); }
+
+/* Odwrócenie czarnego SVG kotka w trybie ciemnym */
+[data-theme="dark"] .brand-ico img {
+  filter: invert(1);
+}
+
+/* Płynne przejście kolorów */
+body, .panel, .sidebar, .topbar, .mob-nav, .row-btn, dialog {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}

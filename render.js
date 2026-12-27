@@ -148,11 +148,11 @@ function renderAll() {
         '<strong style="font-size:13px;">' + esc(bk.label) + '</strong>' +
         '<div style="display:grid;gap:6px;">' +
           '<div style="display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:10px;align-items:center;">' +
-            '<div style="height:8px;border-radius:999px;background:#f0ebf4;overflow:hidden;"><div style="height:100%;border-radius:999px;background:#764bb0;width:' + bw + '%;"></div></div>' +
+            '<div style="height:8px;border-radius:999px;background:var(--bar-track);overflow:hidden;"><div style="height:100%;border-radius:999px;background:#764bb0;width:' + bw + '%;"></div></div>' +
             '<span style="text-align:right;font-size:13px;font-variant-numeric:tabular-nums;">' + money(bk.billed) + '</span>' +
           '</div>' +
           '<div style="display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:10px;align-items:center;">' +
-            '<div style="height:8px;border-radius:999px;background:#f0ebf4;overflow:hidden;"><div style="height:100%;border-radius:999px;background:#34815a;width:' + pw + '%;"></div></div>' +
+            '<div style="height:8px;border-radius:999px;background:var(--bar-track);overflow:hidden;"><div style="height:100%;border-radius:999px;background:#34815a;width:' + pw + '%;"></div></div>' +
             '<span style="text-align:right;font-size:13px;font-variant-numeric:tabular-nums;">' + money(bk.paid) + '</span>' +
           '</div>' +
         '</div>' +

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Ustawienie początkowego stanu historii
+  // Ustawienie początkowego stanu historii
   history.replaceState({ view: 'home', filterVal: null }, '', '#home');
 
   // Obsługa gestu / przycisku Wstecz na telefonie
@@ -31,6 +31,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var settingsBtn = document.getElementById('settingsBtn');
   if (settingsBtn) settingsBtn.onclick = openSettingsModal;
+
+  var themeBtn = document.getElementById('themeBtn');
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
+    themeBtn.title = isDark ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny';
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#181620' : '#6339a9');
+  }
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = function() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('rootsetpol_theme', next);
+      syncThemeBtn();
+    };
+  }
 
   var settingsForm = document.getElementById('settingsForm');
   if (settingsForm) {
