@@ -83,6 +83,22 @@ document.addEventListener('DOMContentLoaded', function() {
   if (orderForm) {
     orderForm.value.oninput = updateOrderTotalPreview;
     orderForm.travelCost.oninput = updateOrderTotalPreview;
+
+    // Auto-uzupełnianie domyślnej dniówki i dojazdu po wybraniu kontrahenta
+    function applyClientDefaults() {
+      if (state.editOrderRow) return; // nie nadpisuj przy edycji istniejącego zlecenia
+      var name = (orderForm.clientName.value || '').trim().toLowerCase();
+      var c = state.clients.find(function(x) {
+        return (x.name || '').trim().toLowerCase() === name;
+      });
+      if (c) {
+        if (c.rate !== undefined && c.rate !== '') orderForm.value.value = c.rate;
+        if (c.travelCost !== undefined && c.travelCost !== '') orderForm.travelCost.value = c.travelCost;
+        updateOrderTotalPreview();
+      }
+    }
+    orderForm.clientName.addEventListener('change', applyClientDefaults);
+    orderForm.clientName.addEventListener('input', applyClientDefaults);
   }
 
   bindSort('orders', 'orderSort', 'orderSortDir', ['name', 'clientName', 'status']);
@@ -220,7 +236,8 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('clientDlg').close();
     apiCall('saveClient', {
       rowNumber: state.editClientRow, name: f.name.value, officialName: f.officialName.value,
-      nip: f.nip.value, rate: f.rate.value, email: f.email.value, phone: f.phone.value, address: f.address.value
+      nip: f.nip.value, rate: f.rate.value, travelCost: f.travelCost.value,
+      email: f.email.value, phone: f.phone.value, address: f.address.value
     })
       .then(function(r) { applyData(r); toast('Zapisano kontrahenta'); })
       .catch(function(err) { toast('Błąd: ' + err.message); });

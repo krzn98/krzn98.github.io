@@ -246,7 +246,7 @@
       <label class="flbl">Dojazd (PLN)<input class="inp" type="number" step="0.01" name="travelCost" placeholder="0"></label>
       <div class="flbl">
         <span>Łącznie do zapłaty</span>
-        <div id="orderTotalPreview" class="inp" style="display:flex;align-items:center;background:#faf7fd;font-weight:800;">0 zł</div>
+        <div id="orderTotalPreview" class="inp" style="display:flex;align-items:center;background:var(--surface-2);font-weight:800;">0 zł</div>
       </div>
     </div>
     <div class="f2">
@@ -322,14 +322,16 @@
     <label class="flbl">Nazwa oficjalna (do faktury)<input class="inp" name="officialName"></label>
     <div class="f2">
       <label class="flbl">NIP<input class="inp" name="nip"></label>
-      <label class="flbl">Domyślna stawka<input class="inp" type="number" name="rate"></label>
+      <label class="flbl">Domyślna dniówka (PLN)<input class="inp" type="number" step="0.01" name="rate"></label>
     </div>
     <div class="f2">
+      <label class="flbl">Domyślny dojazd (PLN)<input class="inp" type="number" step="0.01" name="travelCost" placeholder="0"></label>
       <label class="flbl">E-mail<input class="inp" type="email" name="email"></label>
-      <label class="flbl">Telefon<input class="inp" name="phone"></label>
     </div>
-    <label class="flbl">Adres<input class="inp" name="address"></label>
-
+    <div class="f2">
+      <label class="flbl">Telefon<input class="inp" type="tel" name="phone"></label>
+      <label class="flbl">Adres<input class="inp" name="address"></label>
+    </div>
     <div id="clientOrdersBox" style="display:none;border:1px solid #ebe4f4;background:var(--surface-2);border-radius:12px;padding:12px;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
       <div style="font-size:13px;">
         <strong id="clientOrdersCount">0 zleceń</strong>

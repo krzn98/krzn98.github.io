@@ -95,6 +95,7 @@ function updateOrderTotalPreview() {
     f.officialName.value = c ? (c.officialName || '') : '';
     f.nip.value = c ? c.nip : '';
     f.rate.value = c ? c.rate : '';
+    f.travelCost.value = c && c.travelCost ? c.travelCost : '';
     f.email.value = c ? c.email : '';
     f.phone.value = c ? c.phone : '';
     f.address.value = c ? c.address : '';
