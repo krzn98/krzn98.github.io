@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#6339a9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>RootsetPol — Panel pracy</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div style="height:74px;display:flex;align-items:center;gap:12px;padding:0 8px;">
+        <div class="brand-ico">✦</div>
+        <div>
+          <div style="font-size:21px;font-weight:800;letter-spacing:-0.05em;">RootsetPol<span style="color:#7547b6;">.</span></div>
+          <div style="font-size:12px;color:var(--muted);">Panel pracy</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding:0 12px 6px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#6c6278;text-transform:uppercase;">Obszar roboczy</div>
+      <nav class="side-nav" id="sideNav"></nav>
+    </aside>
+
+    <div style="min-width:0;">
+      <header class="topbar">
+        <div class="topbar-in">
+          <div class="brand" id="topTitle"><span>RootsetPol<span style="color:#7547b6;">.</span></span></div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="font-size:13px;color:#60576a;font-weight:500;" id="todayLabel"></div>
+            <button type="button" class="btn-subtle" id="settingsBtn" title="Ustawienia API">⚙</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- PULPIT -->
+<div id="view-home" class="view active">
+  <section class="hero">
+    <div class="hero-tag">✦ TWÓJ PANEL PRACY</div>
+    <h1>Dzień dobry!</h1>
+    <p>Zlecenia, faktury i płatności — wszystko w jednym miejscu.</p>
+    <button class="btn-primary" style="margin-top:20px;" id="heroAddBtn">+ Nowe zlecenie</button>
+  </section>
+
+  <h2 style="font-size:19px;font-weight:800;margin:26px 0 4px;">Przegląd</h2>
+  <div class="grid-kpi" id="kpiGrid"></div>
+
+  <div class="split-2">
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;font-weight:800;">Ostatnie zlecenia</h2>
+          <div style="font-size:13px;color:var(--muted);">Najnowsze wpisy w Twoim rejestrze</div>
+        </div>
+        <button class="btn-subtle" onclick="navigate('case')">Wszystkie →</button>
+      </div>
+      <div class="row-head"><span>Zlecenie</span><span>Kontrahent</span><span>Status</span><span style="text-align:right;">Kwota</span></div>
+      <div id="homeOrders"></div>
+    </section>
+
+    <section class="panel">
+      <div style="padding:16px 20px 10px;">
+        <h2 style="margin:0;font-size:18px;font-weight:800;">Terminy płatności</h2>
+        <div style="font-size:13px;color:var(--muted);">Najbliższe i zaległe faktury</div>
+      </div>
+      <div id="homeDeadlines" style="padding:0 16px;"></div>
+      <div style="border-top:1px solid var(--border-soft);padding:6px 12px;">
+        <button class="btn-subtle" onclick="navigate('file','Nieopłacone')">Przejdź do faktur →</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ZLECENIA -->
+<div id="view-case" class="view">
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+    <div>
+      <h1 class="page-title">Zlecenia</h1>
+      <p class="page-sub">Statusy aktualizują się automatycznie na podstawie powiązanych faktur.</p>
+    </div>
+    <button class="btn-primary" onclick="openOrderModal()">+ Nowe zlecenie</button>
+  </div>
+  <section class="panel">
+    <div style="display:flex;gap:10px;padding:16px;flex-wrap:wrap;align-items:center;">
+      <input class="inp" id="orderSearch" placeholder="Szukaj zlecenia lub kontrahenta…" style="flex:1;min-width:180px;">
+      <select class="inp" id="orderFilter" style="width:auto;">
+        <option>Wszystkie</option>
+        <option>Do zafakturowania</option>
+        <option>Oczekuje na płatność</option>
+        <option>Opłacone</option>
+      </select>
+      <select class="inp" id="orderSort" style="width:auto;">
+        <option value="date">Sortuj: Data</option>
+        <option value="value">Sortuj: Kwota</option>
+        <option value="name">Sortuj: Nazwa</option>
+        <option value="clientName">Sortuj: Kontrahent</option>
+        <option value="status">Sortuj: Status</option>
+      </select>
+      <button type="button" class="inp" id="orderSortDir" style="width:44px;padding:0;text-align:center;font-weight:700;cursor:pointer;" title="Zmień kierunek">↓</button>
+    </div>
+    <div class="row-head"><span>Zlecenie</span><span>Kontrahent</span><span>Status</span><span style="text-align:right;">Kwota</span></div>
+    <div id="ordersList"></div>
+  </section>
+</div>
+
+<!-- FAKTURY -->
+<div id="view-file" class="view">
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+    <div>
+      <h1 class="page-title">Faktury</h1>
+      <p class="page-sub" id="fileSub">Zarządzaj fakturami i oznaczaj wpłaty.</p>
+    </div>
+    <button class="btn-primary" onclick="openInvoiceModal()">+ Dodaj fakturę</button>
+  </div>
+  <section class="panel">
+    <div style="display:flex;gap:10px;padding:16px;flex-wrap:wrap;align-items:center;">
+      <input class="inp" id="invSearch" placeholder="Szukaj faktury…" style="flex:1;min-width:180px;">
+      <select class="inp" id="invFilter" style="width:auto;">
+        <option>Wszystkie</option>
+        <option>Nieopłacone</option>
+        <option>Po terminie</option>
+        <option>Oczekuje</option>
+        <option>Opłacona</option>
+      </select>
+      <select class="inp" id="invSort" style="width:auto;">
+        <option value="issued">Sortuj: Data wystawienia</option>
+        <option value="due">Sortuj: Termin płatności</option>
+        <option value="value">Sortuj: Kwota</option>
+        <option value="number">Sortuj: Numer FV</option>
+        <option value="status">Sortuj: Status</option>
+      </select>
+      <button type="button" class="inp" id="invSortDir" style="width:44px;padding:0;text-align:center;font-weight:700;cursor:pointer;" title="Zmień kierunek">↓</button>
+    </div>
+    <div id="invoicesList"></div>
+  </section>
+</div>
+
+<!-- KALENDARZ -->
+<div id="view-calendar" class="view">
+  <h1 class="page-title">Kalendarz</h1>
+  <p class="page-sub" style="margin-bottom:16px;">Sprawdzaj zlecenia i terminy płatności.</p>
+  <div class="split-2">
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border-soft);">
+        <button class="btn-subtle" onclick="moveCal(-1)">←</button>
+        <strong id="calMonthTitle" style="font-size:17px;text-transform:capitalize;"></strong>
+        <button class="btn-subtle" onclick="moveCal(1)">→</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-dow">Pon</div><div class="cal-dow">Wt</div><div class="cal-dow">Śr</div>
+        <div class="cal-dow">Czw</div><div class="cal-dow">Pt</div><div class="cal-dow">Sob</div><div class="cal-dow">Nd</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </section>
+    <section class="panel" style="padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 id="calSelTitle" style="margin:0;font-size:17px;font-weight:800;"></h2>
+        <button class="btn-subtle" onclick="openOrderModal(null, state.calSelected)">+ Zlecenie</button>
+      </div>
+      <div id="calAgenda"></div>
+    </section>
+  </div>
+</div>
+
+<!-- STATYSTYKI -->
+<div id="view-chart" class="view">
+  <h1 class="page-title">Statystyki</h1>
+  <p class="page-sub" id="statsPeriod">Porównanie ostatnich 30 dni.</p>
+  <div class="grid-kpi" id="statsKpi" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:20px;"></div>
+
+  <div class="split-2">
+    <section class="panel" style="padding:20px;">
+      <h2 style="margin:0;font-size:18px;font-weight:800;">Faktury i wpływy</h2>
+      <p style="margin:2px 0 12px;font-size:13px;color:var(--muted);">Kwoty w sześciodniowych przedziałach</p>
+      <div style="display:flex;gap:16px;font-size:13px;font-weight:600;margin-bottom:12px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#764bb0;"></span>Wystawiono</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#34815a;"></span>Otrzymano</span>
+      </div>
+      <div id="statsChart"></div>
+    </section>
+
+    <section class="panel" style="padding:20px;">
+      <h2 style="margin:0;font-size:18px;font-weight:800;">Statusy zleceń</h2>
+      <p style="margin:2px 0 12px;font-size:13px;color:var(--muted);">Bieżący status zleceń z tego okresu</p>
+      <div id="statsStatuses"></div>
+    </section>
+  </div>
+</div>
+
+<!-- KONTRAHENCI -->
+<div id="view-users" class="view">
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+    <div>
+      <h1 class="page-title">Kontrahenci</h1>
+      <p class="page-sub">Zarządzaj bazą firm, danymi do FV i domyślnymi stawkami.</p>
+    </div>
+    <button class="btn-primary" onclick="openClientModal()">+ Dodaj kontrahenta</button>
+  </div>
+  <section class="panel">
+    <div style="display:flex;gap:10px;padding:16px;flex-wrap:wrap;align-items:center;">
+      <input class="inp" id="clientSearch" placeholder="Szukaj firmy, NIP, e-maila…" style="flex:1;min-width:180px;">
+      <select class="inp" id="clientSort" style="width:auto;">
+        <option value="name">Sortuj: Nazwa</option>
+        <option value="totalRevenue">Sortuj: Łączny przychód</option>
+        <option value="orderCount">Sortuj: Liczba zleceń</option>
+        <option value="lastOrder">Sortuj: Ostatnie zlecenie</option>
+        <option value="rate">Sortuj: Stawka</option>
+      </select>
+      <button type="button" class="inp" id="clientSortDir" style="width:44px;padding:0;text-align:center;font-weight:700;cursor:pointer;" title="Zmień kierunek">↑</button>
+    </div>
+    <div id="clientsList"></div>
+  </section>
+</div>
+
+      </main>
+    </div>
+  </div>
+
+  <nav class="mob-nav" id="mobNav"></nav>
+  <div class="toast" id="toast"></div>
+
+  <!-- DIALOG ZLECENIE -->
+<dialog id="orderDlg">
+  <form id="orderForm" class="fgrid">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 id="orderDlgTitle" style="margin:0;font-size:20px;">Nowe zlecenie</h2>
+      <button type="button" class="btn-subtle" onclick="orderDlg.close()">✕</button>
+    </div>
+    <label class="flbl">Nazwa / opis zlecenia<input class="inp" name="name" required></label>
+    <label class="flbl">Kontrahent<input class="inp" name="clientName" list="clientDatalist" required><datalist id="clientDatalist"></datalist></label>
+    <div class="f2">
+      <label class="flbl">Data<input class="inp" type="date" name="date" required></label>
+      <label class="flbl">Dniówka / stawka bazowa (PLN)<input class="inp" type="number" step="0.01" name="value" required></label>
+    </div>
+    <div class="f2">
+      <label class="flbl">Dojazd (PLN)<input class="inp" type="number" step="0.01" name="travelCost" placeholder="0"></label>
+      <div class="flbl">
+        <span>Łącznie do zapłaty</span>
+        <div id="orderTotalPreview" class="inp" style="display:flex;align-items:center;background:#faf7fd;font-weight:800;">0 zł</div>
+      </div>
+    </div>
+    <div class="f2">
+      <label class="flbl">Jednostka<select class="inp" name="unit"><option value="dniówka">dniówka</option><option value="godz.">godz.</option><option value="ryczałt">ryczałt</option></select></label>
+      <label class="flbl">Rozliczenie<select class="inp" name="billingType"><option value="Faktura">Faktura</option><option value="Bez faktury">Bez faktury</option></select></label>
+    </div>
+
+    <div style="border:1px solid #ebe4f4;background:#faf7fd;border-radius:12px;padding:12px;display:grid;gap:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong style="font-size:13px;">Powiązane faktury</strong>
+        <span id="orderAutoStatus"></span>
+      </div>
+      <div id="orderLinkedInvoices" style="display:grid;gap:6px;"></div>
+      <button type="button" class="btn-subtle" id="orderAddInvBtn" style="justify-content:flex-start;">+ Zapisz i dodaj fakturę</button>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap;">
+      <button type="button" class="btn-danger" id="orderDelBtn" style="display:none;">Usuń</button>
+      <button type="button" class="btn-subtle" id="orderDupBtn" style="display:none;margin-right:auto;">Duplikuj</button>
+      <button type="button" class="btn-subtle" onclick="orderDlg.close()">Anuluj</button>
+      <button type="submit" class="btn-primary" id="orderSaveBtn">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- DIALOG FAKTURA -->
+<dialog id="invDlg">
+  <form id="invForm" class="fgrid">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 id="invDlgTitle" style="margin:0;font-size:20px;">Dodaj fakturę</h2>
+      <button type="button" class="btn-subtle" onclick="invDlg.close()">✕</button>
+    </div>
+    <label class="flbl">Numer faktury z mk.app<input class="inp" name="number" required></label>
+    <label class="flbl">Powiązane zlecenie<select class="inp" name="order" id="invOrderSel" required></select></label>
+    <div class="f2">
+      <label class="flbl">Kwota (PLN)<input class="inp" type="number" step="0.01" name="value"></label>
+      <label class="flbl">Data wystawienia<input class="inp" type="date" name="issued" required></label>
+    </div>
+    <div class="f2">
+      <label class="flbl">Termin płatności<input class="inp" type="date" name="due" required></label>
+      <label class="flbl">Data wpłaty (opcjonalnie)<input class="inp" type="date" name="paidAt"></label>
+    </div>
+
+    <div style="border:1px solid #ebe4f4;background:#faf7fd;border-radius:12px;padding:12px;display:grid;gap:8px;">
+      <label class="flbl">Załącznik PDF (opcjonalnie)
+        <input class="inp" type="file" id="invPdfInput" accept="application/pdf,.pdf" style="padding:8px 10px;">
+      </label>
+      <div id="invPdfExisting" style="display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;">
+        <a id="invPdfLink" href="#" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;text-decoration:none;">Otwórz zapisany PDF ↗</a>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="invPdfRemove"> Usuń obecny PDF przy zapisie
+        </label>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">Plik zapisze się w folderze <strong>Faktury mk.app</strong> na Twoim Google Drive.</div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+      <button type="button" class="btn-danger" id="invDelBtn" style="margin-right:auto;display:none;">Usuń</button>
+      <button type="button" class="btn-subtle" onclick="invDlg.close()">Anuluj</button>
+      <button type="submit" class="btn-primary" id="invSaveBtn">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- DIALOG KONTRAHENT -->
+<dialog id="clientDlg">
+  <form id="clientForm" class="fgrid">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 id="clientDlgTitle" style="margin:0;font-size:20px;">Dodaj kontrahenta</h2>
+      <button type="button" class="btn-subtle" onclick="clientDlg.close()">✕</button>
+    </div>
+    <label class="flbl">Nazwa skrótowa (wyświetlana w aplikacji)<input class="inp" name="name" required></label>
+    <label class="flbl">Nazwa oficjalna (do faktury)<input class="inp" name="officialName"></label>
+    <div class="f2">
+      <label class="flbl">NIP<input class="inp" name="nip"></label>
+      <label class="flbl">Domyślna stawka<input class="inp" type="number" name="rate"></label>
+    </div>
+    <div class="f2">
+      <label class="flbl">E-mail<input class="inp" type="email" name="email"></label>
+      <label class="flbl">Telefon<input class="inp" name="phone"></label>
+    </div>
+    <label class="flbl">Adres<input class="inp" name="address"></label>
+
+    <div id="clientOrdersBox" style="display:none;border:1px solid #ebe4f4;background:#faf7fd;border-radius:12px;padding:12px;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div style="font-size:13px;">
+        <strong id="clientOrdersCount">0 zleceń</strong>
+        <div id="clientOrdersSum" style="font-size:12px;color:var(--muted);">Łącznie: 0 zł</div>
+      </div>
+      <button type="button" class="btn-subtle" id="clientShowOrdersBtn">Pokaż zlecenia →</button>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+      <button type="button" class="btn-danger" id="clientDelBtn" style="margin-right:auto;display:none;">Usuń</button>
+      <button type="button" class="btn-subtle" onclick="clientDlg.close()">Anuluj</button>
+      <button type="submit" class="btn-primary">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- DIALOG USTAWIENIA API -->
+<dialog id="settingsDlg">
+  <form id="settingsForm" class="fgrid">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;font-size:20px;">Połączenie z Arkuszem</h2>
+      <button type="button" class="btn-subtle" onclick="settingsDlg.close()">✕</button>
+    </div>
+    <p style="margin:0;font-size:13px;color:var(--muted);">Dane zapisują się tylko lokalnie w przeglądarce na tym urządzeniu.</p>
+    <label class="flbl">URL wdrożenia Google Apps Script (Web App)<input class="inp" name="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" required></label>
+    <label class="flbl">Token API<input class="inp" name="apiToken" type="password" placeholder="Twój tajny token z Kod.js" required></label>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+      <button type="button" class="btn-subtle" onclick="settingsDlg.close()">Anuluj</button>
+      <button type="submit" class="btn-primary">Połącz i zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+
+  <script src="./js/api.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/sort.js"></script>
+  <script src="./js/render.js"></script>
+  <script src="./js/modals.js"></script>
+  <script src="./js/init.js"></script>
+</body>
+</html>

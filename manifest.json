@@ -1,0 +1,17 @@
+{
+  "name": "RootsetPol — Panel pracy",
+  "short_name": "RootsetPol",
+  "description": "Zlecenia, faktury i płatności w jednym miejscu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f7fa",
+  "theme_color": "#6339a9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
