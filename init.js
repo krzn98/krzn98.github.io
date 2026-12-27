@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function syncThemeBtn() {
     if (!themeBtn) return;
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    themeBtn.textContent = isDark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-checked', String(isDark));
     themeBtn.title = isDark ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny';
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#181620' : '#6339a9');
