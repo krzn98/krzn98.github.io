@@ -91,23 +91,27 @@ var NAV = [
     return '<span class="badge ' + cls + '"><span class="badge-dot"></span>' + esc(text) + '</span>';
   }
 
-  function navigate(id, filterVal) {
-    state.view = id;
-    document.querySelectorAll('.view').forEach(function(v) { v.classList.toggle('active', v.id === 'view-' + id); });
-    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-id') === id); });
-    if (id === 'case') {
-      var ofEl = document.getElementById('orderFilter');
-      var osEl = document.getElementById('orderSearch');
-      if (ofEl) ofEl.value = filterVal || 'Wszystkie';
-      if (osEl && !filterVal) osEl.value = '';
-    }
-    if (id === 'file') {
-      var infEl = document.getElementById('invFilter');
-      if (infEl) infEl.value = filterVal || 'Wszystkie';
-    }
-    renderAll();
-    window.scrollTo(0, 0);
+function navigate(id, filterVal, fromHistory) {
+  if (!fromHistory && state.view !== id) {
+    history.pushState({ view: id, filterVal: filterVal || null }, '', '#' + id);
   }
+  state.view = id;
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.toggle('active', v.id === 'view-' + id); });
+  document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-id') === id); });
+  if (id === 'case') {
+    var ofEl = document.getElementById('orderFilter');
+    var osEl = document.getElementById('orderSearch');
+    if (ofEl) ofEl.value = filterVal || 'Wszystkie';
+    if (osEl && !filterVal) osEl.value = '';
+  }
+  if (id === 'file') {
+    var infEl = document.getElementById('invFilter');
+    if (infEl) infEl.value = filterVal || 'Wszystkie';
+  }
+  renderAll();
+  window.scrollTo(0, 0);
+}
+
 
   function showClientOrders(clientName) {
     document.getElementById('clientDlg').close();

@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Ustawienie początkowego stanu historii
+  history.replaceState({ view: 'home', filterVal: null }, '', '#home');
+
+  // Obsługa gestu / przycisku Wstecz na telefonie
+  window.addEventListener('popstate', function(e) {
+    // 1. Jeśli jakieś okienko (dialog) jest otwarte — najpierw je zamknij
+    var openDlg = document.querySelector('dialog[open]');
+    if (openDlg) {
+      openDlg.close();
+      return;
+    }
+    // 2. W przeciwnym razie cofnij do poprzedniej zakładki
+    var s = e.state;
+    if (s && s.view) {
+      navigate(s.view, s.filterVal, true);
+    } else if (state.view !== 'home') {
+      navigate('home', null, true);
+    }
+  });
+
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function() {});
   }

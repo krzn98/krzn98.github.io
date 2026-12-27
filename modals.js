@@ -39,7 +39,7 @@ function updateOrderTotalPreview() {
     } else {
       setHtml('orderLinkedInvoices', '<div style="font-size:12px;color:var(--muted);">Kliknij poniżej, aby zapisać zlecenie i od razu wystawić do niego fakturę.</div>');
     }
-
+    history.pushState({ modal: true }, '');
     document.getElementById('orderDlg').showModal();
   }
 
@@ -77,6 +77,7 @@ function updateOrderTotalPreview() {
       existingBox.style.display = 'none';
       document.getElementById('invPdfLink').href = '#';
     }
+    history.pushState({ modal: true }, '');
     document.getElementById('invDlg').showModal();
   }
 
@@ -110,6 +111,7 @@ function updateOrderTotalPreview() {
     } else {
       box.style.display = 'none';
     }
+    history.pushState({ modal: true }, '');
     document.getElementById('clientDlg').showModal();
   }
 
