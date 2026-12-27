@@ -1,4 +1,4 @@
-var CACHE_NAME = 'rootsetpol-pwa-v7';
+var CACHE_NAME = 'rootsetpol-pwa-v7.1';
 var ASSETS = [
   './',
   './index.html',

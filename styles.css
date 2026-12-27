@@ -47,7 +47,7 @@
   .btn-danger { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: none; border-radius: 10px; background: transparent; color: var(--danger); padding: 0 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
   .btn-danger:hover { background: var(--danger-bg); }
   .grid-kpi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
-  .kpi { text-align: left; padding: 14px; cursor: pointer; transition: border-color 0.15s; }
+  .kpi { text-align: left; padding: 14px; cursor: pointer; color: var(--text); transition: border-color 0.15s; }
   .kpi:hover { border-color: #bd9cde; }
   .kpi-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 10px; }
   .kpi-lbl { font-size: 13px; font-weight: 600; color: #60576a; display: block; }
@@ -191,9 +191,16 @@ dialog { background: var(--surface); color: var(--text); border-color: var(--bor
 /* Odwrócenie czarnego SVG kotka w trybie ciemnym */
 [data-theme="dark"] .brand-ico img {
   filter: invert(1);
+  mix-blend-mode: screen;
 }
 
 /* Płynne przejście kolorów */
 body, .panel, .sidebar, .topbar, .mob-nav, .row-btn, dialog {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#clientOrdersBox {
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text);
 }
