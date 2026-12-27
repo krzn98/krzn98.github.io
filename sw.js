@@ -1,16 +1,16 @@
-var CACHE_NAME = 'rootsetpol-pwa-v1';
+var CACHE_NAME = 'rootsetpol-pwa-v2';
 var ASSETS = [
   './',
   './index.html',
   './styles.css',
   './manifest.json',
   './icon.svg',
-  './js/api.js',
-  './js/core.js',
-  './js/sort.js',
-  './js/render.js',
-  './js/modals.js',
-  './js/init.js'
+  './api.js',
+  './core.js',
+  './sort.js',
+  './render.js',
+  './modals.js',
+  './init.js'
 ];
 
 self.addEventListener('install', function(e) {
