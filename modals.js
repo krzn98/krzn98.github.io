@@ -21,6 +21,7 @@ function updateOrderTotalPreview() {
     updateOrderTotalPreview();
     f.unit.value = o ? o.unit : 'dniówka';
     f.billingType.value = o ? o.billingType : 'Faktura';
+    f.notes.value = o ? (o.notes || '') : '';
     document.getElementById('orderDelBtn').style.display = o ? 'inline-flex' : 'none';
     document.getElementById('orderDupBtn').style.display = o ? 'inline-flex' : 'none';
 

@@ -24,7 +24,9 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   renderNav();
-  setText('todayLabel', new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+  setText('todayLabel', window.innerWidth < 640
+    ? new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })
+    : new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
 
   var heroBtn = document.getElementById('heroAddBtn');
   if (heroBtn) heroBtn.onclick = function() { openOrderModal(); };
@@ -133,7 +135,8 @@ document.addEventListener('DOMContentLoaded', function() {
       value: f.value.value,
       travelCost: f.travelCost.value,
       unit: f.unit.value,
-      billingType: f.billingType.value
+      billingType: f.billingType.value,
+      notes: f.notes.value
     })
       .then(function(parsed) {
         saveBtn.disabled = false;
