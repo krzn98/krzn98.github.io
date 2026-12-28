@@ -33,24 +33,35 @@ document.addEventListener('DOMContentLoaded', function() {
   if (settingsBtn) settingsBtn.onclick = openSettingsModal;
 
   var themeBtn = document.getElementById('themeBtn');
-  function syncThemeBtn() {
-    if (!themeBtn) return;
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    themeBtn.setAttribute('aria-checked', String(isDark));
-    themeBtn.title = isDark ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny';
+  var mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function applyTheme(theme) {
+    var isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-checked', String(isDark));
+      themeBtn.title = isDark ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny';
+    }
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#181620' : '#6339a9');
   }
-  syncThemeBtn();
+
+  // Start i live-nasłuchiwanie zmian w systemie
+  if (mqDark) {
+    applyTheme(mqDark.matches ? 'dark' : 'light');
+    mqDark.addEventListener('change', function(e) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    });
+  }
+
+  // Ręczne kliknięcie przełącznika działa tymczasowo (do odświeżenia / kolejnej zmiany w systemie)
   if (themeBtn) {
     themeBtn.onclick = function() {
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var next = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('rootsetpol_theme', next);
-      syncThemeBtn();
+      applyTheme(isDark ? 'light' : 'dark');
     };
   }
+
 
   var settingsForm = document.getElementById('settingsForm');
   if (settingsForm) {

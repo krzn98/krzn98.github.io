@@ -11,6 +11,15 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon.svg">
   <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function() {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', '#181620');
+      }
+    })();
+  </script>
 </head>
 <body>
   <div class="shell">
@@ -290,7 +299,7 @@
       <label class="flbl">Data wpłaty (opcjonalnie)<input class="inp" type="date" name="paidAt"></label>
     </div>
 
-    <div style="border:1px solid #ebe4f4;background:#faf7fd;border-radius:12px;padding:12px;display:grid;gap:8px;">
+    <div style="border:1px solid #ebe4f4;background:var(--surface-2);border-radius:12px;padding:12px;display:grid;gap:8px;">
       <label class="flbl">Załącznik PDF (opcjonalnie)
         <input class="inp" type="file" id="invPdfInput" accept="application/pdf,.pdf" style="padding:8px 10px;">
       </label>
